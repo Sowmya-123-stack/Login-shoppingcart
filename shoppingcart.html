@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Cart</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #ffe7e7, #f2f7ff);
+            color: #2b3a4b;
+        }
+        .page {
+            max-width: 1000px;
+            margin: 32px auto;
+            padding: 28px;
+            background: #ffffffee;
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(83, 120, 196, 0.18);
+            border: 1px solid rgba(255,255,255,0.7);
+        }
+        .top-links {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+            gap: 16px;
+        }
+        h1 {
+            font-size: 2.3rem;
+            margin: 0;
+            letter-spacing: 0.02em;
+            color: #1f2d55;
+        }
+        p.description {
+            margin: 0 0 24px;
+            color: #4b5772;
+            font-size: 1rem;
+        }
+        .top-links a {
+            display: inline-block;
+            padding: 10px 18px;
+            background: #ff9275;
+            color: #fff;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .top-links a:hover {
+            background: #ff6b40;
+            transform: translateY(-1px);
+        }
+        .category {
+            margin-bottom: 32px;
+            padding: 18px 20px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255, 250, 235, 0.95));
+            border: 1px solid rgba(58, 65, 84, 0.08);
+        }
+        .category:nth-child(2) {
+            background: linear-gradient(135deg, rgba(236, 250, 255, 0.95), rgba(239, 247, 255, 0.95));
+        }
+        .category:nth-child(3) {
+            background: linear-gradient(135deg, rgba(255, 241, 241, 0.95), rgba(247, 237, 255, 0.95));
+        }
+        h2 {
+            margin: 0 0 16px;
+            color: #1f3166;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            background: transparent;
+        }
+        th, td {
+            padding: 14px 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(74, 95, 121, 0.12);
+        }
+        th {
+            background: rgba(241, 246, 255, 0.92);
+            color: #33415c;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+        }
+        tr:hover td {
+            background: rgba(255, 235, 245, 0.3);
+        }
+        td:first-child {
+            font-weight: 600;
+            color: #2f3d65;
+        }
+        td:nth-child(2) {
+            color: #5f6f91;
+        }
+        input[type="number"] {
+            width: 72px;
+            padding: 10px;
+            border: 1px solid #d6dce8;
+            border-radius: 10px;
+            background: #f8faff;
+            color: #1f2d55;
+        }
+        .summary {
+            text-align: right;
+            margin-top: 20px;
+            font-size: 1.15rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+        }
+        .summary strong {
+            font-size: 1.6rem;
+            color: #1f3166;
+        }
+        .checkout-button {
+            padding: 14px 26px;
+            border: none;
+            border-radius: 999px;
+            background: #2f7bff;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 14px 30px rgba(47, 123, 255, 0.22);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .checkout-button:hover {
+            background: #1a5fe8;
+            transform: translateY(-1px);
+        }
+        .thank-you {
+            display: none;
+            text-align: center;
+            padding: 50px 20px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, #fff6e5, #fbe8fd);
+            border: 1px solid rgba(255, 170, 94, 0.25);
+            margin-top: 24px;
+        }
+        .thank-you.visible {
+            display: block;
+        }
+        .thank-you h2 {
+            margin-top: 0;
+            font-size: 2rem;
+            color: #d25c82;
+        }
+        .thank-you p {
+            margin: 12px 0 0;
+            color: #5c546b;
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+        <div class="top-links">
+            <h1>Shopping Cart</h1>
+            <a href="/login">Logout</a>
+        </div>
+        <p class="description">Select quantities for items across categories. Your cart updates instantly with totals.</p>
+
+        <div class="category">
+            <h2>Clothing</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Graphic Tee</td>
+                        <td>$22</td>
+                        <td><input type="number" min="0" value="0" data-price="22" onchange="updateLine(this)" /></td>
+                        <td class="line-total">$0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Denim Jeans</td>
+                        <td>$48</td>
+                        <td><input type="number" min="0" value="0" data-price="48" onchange="updateLine(this)" /></td>
+                        <td class="line-total">$0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Leather Jacket</td>
+                        <td>$110</td>
+                        <td><input type="number" min="0" value="0" data-price="110" onchange="updateLine(this)" /></td>
+                        <td class="line-total">$0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Summer Dress</td>
+                        <td>$55</td>
+                        <td><input type="number" min="0" value="0" data-price="55" onchange="updateLine(this)" /></td>
+                        <td class="line-total">$0.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="category">
+            <h2>Sports Items</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Football</td>
+                        <td>$25</td>
+                        <td><input type="number" min="0" value="0" data-price="25" onchange="updateLine(this)" /></td>
+                        <td class="line-total">$0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Tennis Racket</td>
+                        <td>$80</td>
+                        <td><input type="number" min="0" value="0" data-price="80" onchange="updateLine(this)" /></td>
+                        <td class="line-total">$0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Running Shoes</td>
+                        <td>$70</td>
+                        <td><input type="number" min="0" value="0" data-price="70" onchange="updateLine(this)" /></td>
+                        <td class="line-total">$0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Yoga Mat</td>
+                        <td>$28</td>
+                        <td><input type="number" min="0" value="0" data-price="28" onchange="updateLine(this)" /></td>
+                        <td class="line-total">$0.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="category">
+            <h2>Electronics</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Headphones</td>
+                        <td>$40</td>
+                        <td><input type="number" min="0" value="0" data-price="40" onchange="updateLine(this)" /></td>
+                        <td class="line-total">$0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Smartwatch</td>
+                        <td>$120</td>
+                        <td><input type="number" min="0" value="0" data-price="120" onchange="updateLine(this)" /></td>
+                        <td class="line-total">$0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Bluetooth Speaker</td>
+                        <td>$55</td>
+                        <td><input type="number" min="0" value="0" data-price="55" onchange="updateLine(this)" /></td>
+                        <td class="line-total">$0.00</td>
+                    </tr>
+                    <tr>
+                        <td>Wireless Charger</td>
+                        <td>$25</td>
+                        <td><input type="number" min="0" value="0" data-price="25" onchange="updateLine(this)" /></td>
+                        <td class="line-total">$0.00</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="summary">
+            <div>Cart total: <strong id="cartTotal">$0.00</strong></div>
+            <button class="checkout-button" onclick="checkoutCart()">Checkout</button>
+        </div>
+
+        <div id="thankYou" class="thank-you">
+            <h2>Thanks! Visit again!</h2>
+            <p>Your order has been received. We hope you enjoyed shopping with us.</p>
+        </div>
+    </div>
+    <script>
+        function formatCurrency(value) {
+            return '$' + value.toFixed(2);
+        }
+
+        function updateLine(input) {
+            const price = Number(input.dataset.price) || 0;
+            const quantity = Number(input.value) || 0;
+            const row = input.closest('tr');
+            const totalCell = row.querySelector('.line-total');
+            const lineTotal = price * quantity;
+            totalCell.textContent = formatCurrency(lineTotal);
+            updateCartTotal();
+        }
+
+        function updateCartTotal() {
+            const totals = document.querySelectorAll('.line-total');
+            let cartTotal = 0;
+            totals.forEach(cell => {
+                cartTotal += Number(cell.textContent.replace('$', '')) || 0;
+            });
+            document.getElementById('cartTotal').textContent = formatCurrency(cartTotal);
+        }
+
+        function checkoutCart() {
+            const cartTotal = Number(document.getElementById('cartTotal').textContent.replace('$', '')) || 0;
+            if (cartTotal <= 0) {
+                alert('Please add at least one item to checkout.');
+                return;
+            }
+            document.getElementById('thankYou').classList.add('visible');
+            window.scrollTo({ top: document.getElementById('thankYou').offsetTop - 20, behavior: 'smooth' });
+        }
+
+        document.querySelectorAll('input[type="number"]').forEach(input => {
+            input.addEventListener('input', () => updateLine(input));
+        });
+    </script>
+</body>
+</html>
